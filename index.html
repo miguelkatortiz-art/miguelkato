@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <title>✨ The Amazing Digital Circus ✨</title>
+</head>
+
+<body>
+    <!-- Estrellas y confeti decorativo -->
+    <div class="stars-wrap" id="starsWrap" aria-hidden="true"></div>
+    <div class="confetti-wrap" id="confettiWrap" aria-hidden="true"></div>
+
+    <!-- Tarjeta marquesina principal centrada -->
+    <main class="stage-center">
+        <section class="marquee-card">
+            <div class="marquee-lights marquee-lights--top" aria-hidden="true"></div>
+            <div class="marquee-lights marquee-lights--bottom" aria-hidden="true"></div>
+
+            <h1 class="greetings" aria-label="¡Hola,Señorita Alejandra!">
+                <span class="greet-hello" aria-hidden="true">✦ ¡Hola! ✦</span>
+                <span class="greet-name" aria-hidden="true">
+                    <span style="--i:0">A</span><span style="--i:1">l</span><span style="--i:2">e</span><span
+                        style="--i:3">j</span><span style="--i:4">a</span><span style="--i:5">n</span><span
+                        style="--i:6">d</span><span style="--i:7">r</span><span style="--i:8">a</span>
+                </span>
+            </h1>
+
+            <div class="description">
+                <span>🎪 ¡Bienvenida al circo! Hay algo especial para ti 🎪</span>
+            </div>
+
+            <div class="button">
+                <a class="botones" href="flower.html">¡ENTRAR AL SHOW!</a>
+            </div>
+            <p class="cast-hint">✨ Toca a cualquier personaje para saludarlo ✨</p>
+        </section>
+    </main>
+
+    <!-- Los 8 personajes dispersados por toda la pantalla -->
+    <div class="cast-scatter" aria-label="Elenco de The Amazing Digital Circus">
+        <button type="button" class="cast-char char--caine bubble--down bubble--align-left" data-name="Caine"
+            data-quote="¡Damas y caballeros, bienvenidos al asombroso circo digital!" aria-label="Hablar con Caine">
+            <img src="gif/caine.gif" alt="Caine animado">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+        <button type="button" class="cast-char char--bubble bubble--down bubble--align-right" data-name="Bubble"
+            data-quote="¡Yo solo estoy aquí por la diversión!" aria-label="Hablar con Bubble">
+            <img src="gif/bubble.gif" alt="Bubble animado">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+        <button type="button" class="cast-char char--kinger bubble--down bubble--align-right" data-name="Kinger"
+            data-quote="¡Aaaah! ¿Dije que las flores son muy bonitas? ¡Sí!" aria-label="Hablar con Kinger">
+            <img src="gif/kinger.gif" alt="Kinger animado">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+        <button type="button" class="cast-char char--zooble bubble--align-left" data-name="Zooble"
+            data-quote="No me hagas cantar… pero sí te traje un saludo." aria-label="Hablar con Zooble">
+            <img src="gif/zooble.gif" alt="Zooble animada">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+        <button type="button" class="cast-char char--jax bubble--align-right" data-name="Jax"
+            data-quote="Más te vale entrar al show… promete ser interesante." aria-label="Hablar con Jax">
+            <img src="gif/jax.gif" alt="Jax animado">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+        <button type="button" class="cast-char char--ragatha bubble--align-left" data-name="Ragatha"
+            data-quote="¡Qué alegría verte por aquí! Te va a encantar la sorpresa." aria-label="Hablar con Ragatha">
+            <img src="gif/ragatha.gif" alt="Ragatha animada">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+        <button type="button" class="cast-char char--pomni" data-name="Pomni"
+            data-quote="¿Esto es un sueño o mi tarjeta favorita?" aria-label="Hablar con Pomni">
+            <img src="gif/pomni.gif" alt="Pomni animada">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+        <button type="button" class="cast-char char--gangle bubble--align-right" data-name="Gangle"
+            data-quote="Espero que no se rompa mi máscara de la emoción…" aria-label="Hablar con Gangle">
+            <img src="gif/gangle.gif" alt="Gangle animada">
+            <span class="speech-bubble" role="status"></span>
+        </button>
+    </div>
+
+    <script>
+        // Estrellas aleatorias de fondo
+        const wrap = document.getElementById('starsWrap');
+        const colors = ['#fff', '#ffe600', '#00f5ff', '#e8003a', '#9b00e8'];
+        for (let i = 0; i < 80; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = Math.random() > 0.8 ? 6 : 3;
+            s.style.cssText = `
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                --t: ${(Math.random() * 3 + 1.2).toFixed(1)}s;
+                --o: ${(Math.random() * 0.5 + 0.3).toFixed(2)};
+                background: ${colors[Math.floor(Math.random() * colors.length)]};
+                animation-delay: ${(Math.random() * 3).toFixed(1)}s;
+                width: ${size}px;
+                height: ${size}px;
+            `;
+            wrap.appendChild(s);
+        }
+
+        // Confeti sutil de circo
+        const confettiWrap = document.getElementById('confettiWrap');
+        const confettiColors = ['#e8003a', '#1a6fff', '#ffe600', '#00f5ff', '#9b00e8'];
+        for (let i = 0; i < 20; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.cssText = `
+                left: ${Math.random() * 100}%;
+                background: ${confettiColors[i % confettiColors.length]};
+                animation-duration: ${(Math.random() * 8 + 7).toFixed(1)}s;
+                animation-delay: -${(Math.random() * 10).toFixed(1)}s;
+                width: ${Math.random() > 0.5 ? 8 : 6}px;
+                height: ${Math.random() > 0.5 ? 12 : 6}px;
+            `;
+            confettiWrap.appendChild(c);
+        }
+
+        // Burbujas interactivas de los personajes
+        const timers = new WeakMap();
+        document.querySelectorAll('.cast-char').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const bubble = btn.querySelector('.speech-bubble');
+                if (!bubble) return;
+
+                // Cerrar otras burbujas
+                document.querySelectorAll('.cast-char.is-talking').forEach((other) => {
+                    if (other !== btn) other.classList.remove('is-talking');
+                });
+
+                bubble.textContent = `${btn.dataset.name}: ${btn.dataset.quote}`;
+                btn.classList.remove('is-popping');
+                void btn.offsetWidth;
+                btn.classList.add('is-popping', 'is-talking');
+
+                clearTimeout(timers.get(btn));
+                timers.set(btn, setTimeout(() => {
+                    btn.classList.remove('is-talking', 'is-popping');
+                }, 3800));
+            });
+        });
+    </script>
+</body>
+
+</html>
